@@ -17,8 +17,8 @@ const data = JSON.parse(raw) as { posts?: unknown };
 if (!Array.isArray(data.posts)) {
   throw new Error("POSTS.json must hold a posts array");
 }
-if (data.posts.length === 0 || data.posts.length > 4) {
-  throw new Error(`expected 1-4 post urls, found ${data.posts.length}`);
+if (data.posts.length > 4) {
+  throw new Error(`expected at most 4 post urls, found ${data.posts.length}`);
 }
 for (const item of data.posts) {
   if (typeof item !== "string" || !/^https:\/\/x\.com\/[^/]+\/status\/\d+$/.test(item)) {
